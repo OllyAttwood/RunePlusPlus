@@ -30,7 +30,11 @@ class MenuBar(Menu):
             activeforeground=activeforeground
         )
         self.add_cascade(label="File", menu=file_menu)
-        file_menu.add_command(label="Open file...", command=self.open_file_command)
+        file_menu.add_command(
+            label="Open file...", 
+            command=self.open_file_command,
+            accelerator="Ctrl+O"
+        )
         file_menu.add_command(
             label="Save", 
             command=self.save_command, 

@@ -107,6 +107,10 @@ class UI(ctk.CTk):
 
         # Keyboard shortcuts
         self.bind("<Control-s>", lambda event: self.save_command())
+        self.bind("<Control-o>", self._open_file_handler)
+        # Also override widget default ctrl+o bindings
+        self.text_box.bind("<Control-o>", self._open_file_handler)
+        self.console_log.bind("<Control-o>", self._open_file_handler)
 
         # Give main code textbox the focus
         self.text_box.focus_set()
@@ -285,3 +289,14 @@ class UI(ctk.CTk):
 
         # Menu bar
         self.menu.set_run_enabled(run_enabled)
+
+    def _open_file_handler(self, event):
+        """
+        Runs the open file command and stops further propagation of event handling 
+        i.e. when the user uses the open key shortcut, only the textbox's event binding 
+        will run, not the root's as well.
+        """
+        self.open_file_command()
+
+        # Stops further binding calls
+        return "break"
